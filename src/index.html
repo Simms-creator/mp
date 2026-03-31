@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simms Adjeibi Barfi | Developer</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT */
+.left {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left h1 {
+  font-size: 3rem;
+}
+
+.left p {
+  max-width: 400px;
+  color: #cbd5f5;
+}
+
+/* CENTER IMAGE */
+.center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center img {
+  width: 300px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* RIGHT */
+.right {
+  flex: 1;
+  padding: 4rem;
+}
+
+.block {
+  margin-bottom: 2rem;
+}
+
+.block h3 {
+  font-size: 0.9rem;
+  color: #38bdf8;
+}
+
+.block p {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+/* SOCIALS */
+.socials a {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  text-decoration: none;
+  color: white;
+  transition: 0.2s;
+}
+
+.socials a:hover {
+  background: #38bdf8;
+  color: black;
+}
+
+/* PROJECTS */
+.projects {
+  padding: 2rem;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h1>I'm Simms,<br>Web Developer</h1>
+    <p>I build modern web applications and interactive experiences.</p>
+  </div>
+
+  <!-- CENTER IMAGE -->
+  <div class="center">
+    <img src="https://i.imgur.com/YOUR_IMAGE_LINK.jpg" alt="profile">
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <div class="block">
+      <h3>ABOUT ME</h3>
+      <p>I am a developer passionate about building scalable and user-friendly applications.</p>
+    </div>
+
+    <div class="block">
+      <h3>MY WORK</h3>
+      <p>Check out my latest projects from GitHub below.</p>
+    </div>
+
+    <div class="block">
+      <h3>FOLLOW ME</h3>
+      <div class="socials">
+        <a href="https://github.com/Simms-creator" target="_blank">GitHub</a>
+        <a href="https://www.facebook.com/share/1ARtGtceFT/" target="_blank">Facebook</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PROJECTS -->
+<div class="projects">
+  <h2>Projects</h2>
+  <div id="projects"></div>
+</div>
+
+<script>
+// GitHub Projects
+const username = "Simms-creator";
+
+fetch(`https://api.github.com/users/${username}/repos`)
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("projects");
+
+    data.slice(0, 5).forEach(repo => {
+      const div = document.createElement("div");
+      div.className = "card";
+
+      div.innerHTML = `
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description"}</p>
+        <a href="${repo.html_url}" target="_blank">View Project</a>
+      `;
+
+      container.appendChild(div);
+    });
+  });
+</script>
+
+</body>
+</html>

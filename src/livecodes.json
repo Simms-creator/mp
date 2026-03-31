@@ -1,0 +1,32 @@
+{
+  "title": "Blank Project",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "markup",
+  "markup": {
+    "language": "html",
+    "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Simms Adjeibi Barfi | Developer</title>\n\n<style>\nbody {\n  margin: 0;\n  font-family: Arial, sans-serif;\n  background: #0f172a;\n  color: white;\n}\n\n.container {\n  display: flex;\n  min-height: 100vh;\n}\n\n/* LEFT */\n.left {\n  flex: 1;\n  padding: 4rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}\n\n.left h1 {\n  font-size: 3rem;\n}\n\n.left p {\n  max-width: 400px;\n  color: #cbd5f5;\n}\n\n/* CENTER IMAGE */\n.center {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.center img {\n  width: 300px;\n  border-radius: 20px;\n  object-fit: cover;\n}\n\n/* RIGHT */\n.right {\n  flex: 1;\n  padding: 4rem;\n}\n\n.block {\n  margin-bottom: 2rem;\n}\n\n.block h3 {\n  font-size: 0.9rem;\n  color: #38bdf8;\n}\n\n.block p {\n  font-size: 0.9rem;\n  color: #cbd5f5;\n}\n\n/* SOCIALS */\n.socials a {\n  display: inline-block;\n  margin-right: 10px;\n  padding: 8px 12px;\n  border-radius: 6px;\n  background: rgba(255,255,255,0.08);\n  text-decoration: none;\n  color: white;\n  transition: 0.2s;\n}\n\n.socials a:hover {\n  background: #38bdf8;\n  color: black;\n}\n\n/* PROJECTS */\n.projects {\n  padding: 2rem;\n}\n\n.card {\n  background: rgba(255,255,255,0.05);\n  padding: 1rem;\n  margin: 1rem 0;\n  border-radius: 10px;\n}\n\n/* RESPONSIVE */\n@media(max-width: 900px) {\n  .container {\n    flex-direction: column;\n  }\n}\n</style>\n</head>\n\n<body>\n\n<div class=\"container\">\n\n  <!-- LEFT -->\n  <div class=\"left\">\n    <h1>I'm Simms,<br>Web Developer</h1>\n    <p>I build modern web applications and interactive experiences.</p>\n  </div>\n\n  <!-- CENTER IMAGE -->\n  <div class=\"center\">\n    <img src=\"https://i.imgur.com/YOUR_IMAGE_LINK.jpg\" alt=\"profile\">\n  </div>\n\n  <!-- RIGHT -->\n  <div class=\"right\">\n\n    <div class=\"block\">\n      <h3>ABOUT ME</h3>\n      <p>I am a developer passionate about building scalable and user-friendly applications.</p>\n    </div>\n\n    <div class=\"block\">\n      <h3>MY WORK</h3>\n      <p>Check out my latest projects from GitHub below.</p>\n    </div>\n\n    <div class=\"block\">\n      <h3>FOLLOW ME</h3>\n      <div class=\"socials\">\n        <a href=\"https://github.com/Simms-creator\" target=\"_blank\">GitHub</a>\n        <a href=\"https://www.facebook.com/share/1ARtGtceFT/\" target=\"_blank\">Facebook</a>\n      </div>\n    </div>\n\n  </div>\n\n</div>\n\n<!-- PROJECTS -->\n<div class=\"projects\">\n  <h2>Projects</h2>\n  <div id=\"projects\"></div>\n</div>\n\n<script>\n// GitHub Projects\nconst username = \"Simms-creator\";\n\nfetch(`https://api.github.com/users/${username}/repos`)\n  .then(res => res.json())\n  .then(data => {\n    const container = document.getElementById(\"projects\");\n\n    data.slice(0, 5).forEach(repo => {\n      const div = document.createElement(\"div\");\n      div.className = \"card\";\n\n      div.innerHTML = `\n        <h3>${repo.name}</h3>\n        <p>${repo.description || \"No description\"}</p>\n        <a href=\"${repo.html_url}\" target=\"_blank\">View Project</a>\n      `;\n\n      container.appendChild(div);\n    });\n  });\n</script>\n\n</body>\n</html>"
+  },
+  "style": {
+    "language": "css",
+    "content": ""
+  },
+  "script": {
+    "language": "javascript",
+    "content": ""
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "48"
+}
